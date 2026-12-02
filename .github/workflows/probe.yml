@@ -1,0 +1,17 @@
+name: Probe a web page (manual)
+
+# بررسی می‌کند یک صفحه از سرور GitHub باز می‌شود یا نه (مثلاً جدول پخش پرشیانا) و داده در HTML هست یا نه.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'آدرس صفحه'
+        default: 'https://persianasports.com/matches'
+        required: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/probe.mjs "${{ inputs.url }}"
