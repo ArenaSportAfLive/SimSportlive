@@ -2,7 +2,7 @@
 import { h } from '../lib/dom.js';
 import { timesFor } from '../../shared/time.js';
 import { hasScore, isOnAir, kickoffMs, leagueOf, scoreText, statusText, teamName } from '../../shared/format.js';
-import { liveActions } from './actions.js';
+import { liveActions, matchChannels } from './actions.js';
 
 const ltr = (t) => h('bdi', { dir: 'ltr' }, t);
 const hideBroken = (e) => { e.target.style.visibility = 'hidden'; };
@@ -35,7 +35,7 @@ export function matchCard(m, { showLeague = false, mode = 'list', onPlay, onVlc 
       h('div', { class: 'team' }, logo(m.home), h('span', { class: 'tn' }, teamName(m.home))),
       middle(m),
       h('div', { class: 'team' }, logo(m.away), h('span', { class: 'tn' }, teamName(m.away)))),
-    mode === 'home' && onAir && liveActions({ onPlay, onVlc }),
+    mode === 'home' && onAir && liveActions({ chans: matchChannels(m.channels || []), onPlay, onVlc }),
     mode === 'home' && m.phase === 'finished' && h('div', { class: 'match-foot' }, '🏁 بازی پایان یافت'),
     mode === 'week' && onAir && h('button', { class: 'btn-watch', onclick: () => { location.hash = '#/home'; } }, '📺 تماشای زنده'));
 }

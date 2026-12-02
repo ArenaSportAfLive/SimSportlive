@@ -39,7 +39,22 @@ export const CHANNELS = [
       'https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8',
     ],
   },
+
+  // ── رزمی: پرشیانا اسپورت ──
+  { id: 'psfight', name: 'پرشیانا اسپورت فایت', group: 'رزمی', icon: '🥊', sources: ['https://fighthls.persiana.live/hls/stream.m3u8'] },
+  { id: 'ps1', name: 'پرشیانا اسپورت ۱', group: 'رزمی', icon: '📡', sources: ['https://stream.persianasports.net/streamlow/1-auto.m3u8'] },
+  { id: 'ps2', name: 'پرشیانا اسپورت ۲', group: 'رزمی', icon: '📡', sources: ['https://stream.persianasports.net/streamlow/2-auto.m3u8'] },
+  { id: 'ps3', name: 'پرشیانا اسپورت ۳', group: 'رزمی', icon: '📡', sources: ['https://stream.persianasports.net/streamlow/3.m3u8'] },
+  { id: 'ps4', name: 'پرشیانا اسپورت ۴', group: 'رزمی', icon: '📡', sources: ['https://stream.persianasports.net/streamlow/4.m3u8'] },
+
+  // ── ورزش افغانستان ──
+  { id: 'rta-sport', name: 'ورزش ملی (RTA)', group: 'افغانستان', icon: '🇦🇫', sources: ['https://rta-tv.akamaized.net/live/SD/RTA-3/RTA/RTA-3.m3u8'] },
+  // لایو یوتیوب آریانا (ATN) را بعداً اضافه می‌کنیم.
 ];
 
 // شبکه‌هایی که کنار هر بازیِ «در حال پخش» دکمه می‌شوند (به ترتیب id)، و در پست‌های کانال هم می‌آیند.
 export const MATCH_CHANNELS = ['varzesh', 'tv3', 'bein-es'];
+// صفحهٔ رزمی: شبکه‌ها (به ترتیب) — کنار هر رویداد در حال پخش
+export const COMBAT_CHANNELS = ['psfight', 'ps1', 'ps2', 'ps3', 'ps4'];
+// صفحهٔ ورزش افغانستان: شبکه‌های کنار بازی‌های در حال پخش
+export const AFG_CHANNELS = ['rta-sport'];

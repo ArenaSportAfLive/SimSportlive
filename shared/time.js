@@ -35,3 +35,13 @@ export const agoLabel = (ms) => {
   const m = Math.round((Date.now() - ms) / 60000);
   return m < 1 ? 'همین الان' : m < 60 ? `${m} دقیقه پیش` : `${Math.round(m / 60)} ساعت پیش`;
 };
+
+// «2026-11-28T19:30» به وقت منطقهٔ tz  →  میلی‌ثانیهٔ UTC
+export function zonedToMs(local, tz) {
+  const m = String(local).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+  if (!m) return NaN;
+  const asUtc = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  const p = parts(asUtc, tz);
+  const shown = Date.UTC(p.y, p.m - 1, p.d, p.h, p.min);   // همان لحظه به وقت tz چه ساعتی را نشان می‌دهد
+  return asUtc - (shown - asUtc);
+}

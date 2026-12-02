@@ -15,8 +15,8 @@ function shortTimes(ms) {
 // «19:30 افغانستان | 19:00 ایران»
 const fullTimes = (ms) => timesFor(ms).map((x) => `${x.time} ${x.label}`).join(' | ');
 
-export const channelNames = () =>
-  MATCH_CHANNELS.map((id) => (CHANNELS.find((c) => c.id === id) || {}).name).filter(Boolean).join('، ');
+export const channelNames = (extra = []) =>
+  [...new Set([...extra, ...MATCH_CHANNELS])].map((id) => (CHANNELS.find((c) => c.id === id) || {}).name).filter(Boolean).join('، ');
 
 function byLeague(list, line) {
   let out = '';
@@ -35,9 +35,10 @@ export function morningText(list, day) {
 }
 
 export function startText(group) {
+  const ids = group.flatMap((m) => m.channels || []);
   return `⚽ <b>شروع بازی</b>\n🕒 ${fullTimes(kickoffMs(group[0]))}\n` +
     byLeague(group, (m) => vs(m)) +
-    `\n📡 پخش زنده: ${esc(channelNames())}\n👇 یک شبکه را انتخاب کنید:`;
+    `\n📡 پخش زنده: ${esc(channelNames(ids))}\n👇 یک شبکه را انتخاب کنید:`;
 }
 
 export function resultsText(list) {

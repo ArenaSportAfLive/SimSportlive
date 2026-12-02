@@ -19,10 +19,13 @@ const now = process.env.FAKE_NOW ? Date.parse(process.env.FAKE_NOW) : Date.now()
 // دکمه‌ها: هر کدام مینی‌اپ را باز می‌کنند (w_<id> = باز شدن و پخش همان شبکه)
 const homeBtn = (text = '📅 بازی‌های امروز') => [[{ text, url: miniAppLink('home') }]];
 const newsBtn = [[{ text: '📰 اخبار و حواشی', url: miniAppLink('news') }]];
-const startBtns = () => [
-  matchChannelsList().map((c) => ({ text: `📺 ${c.name}`, url: miniAppLink(`w_${c.id}`) })),
-  [{ text: '📅 همهٔ بازی‌های امروز', url: miniAppLink('home') }],
-];
+const startBtns = (group = []) => {
+  const btns = matchChannelsList(group.flatMap((m) => m.channels || [])).map((c) => ({ text: `📺 ${c.name}`, url: miniAppLink(`w_${c.id}`) }));
+  const rows = [];
+  for (let i = 0; i < btns.length; i += 3) rows.push(btns.slice(i, i + 3));
+  rows.push([{ text: '📅 همهٔ بازی‌های امروز', url: miniAppLink('home') }]);
+  return rows;
+};
 
 async function post(chat, text, buttons) {
   for (const part of chunk(text)) {
@@ -65,7 +68,7 @@ if (N.starts) {
   const groups = {};
   for (const m of due) (groups[m.kickoff] ||= []).push(m);
   for (const k of Object.keys(groups).sort()) {
-    await post(CH, startText(groups[k]), startBtns());
+    await post(CH, startText(groups[k]), startBtns(groups[k]));
     groups[k].forEach((m) => (state.start[m.id] = now));
     sent.push(`start:${k}`);
   }

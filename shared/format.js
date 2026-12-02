@@ -25,6 +25,13 @@ export function isOnAir(m, now = Date.now()) {
   return now >= k - SETTINGS.live.leadMinutes * 60000 && now < k + SETTINGS.live.windowHours * 3600000;
 }
 
+// پنجرهٔ پخش زنده برای رویدادهایی که فقط ساعت شروع دارند (رزمی، بازی‌های دستی ورزش افغانستان)
+export function inLiveWindow(startMs, now = Date.now(), hours = SETTINGS.live.windowHours) {
+  return now >= startMs - SETTINGS.live.leadMinutes * 60000 && now < startMs + hours * 3600000;
+}
+
+export const SPORT_FA = { football: 'فوتبال', futsal: 'فوتسال', volleyball: 'والیبال' };
+
 export const hasScore = (m) => m.phase === 'live' || m.phase === 'finished';
 export const scoreText = (m) => `${m.home.score ?? 0} - ${m.away.score ?? 0}`;
 export const kickoffMs = (m) => Date.parse(m.kickoff);

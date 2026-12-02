@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  // مینی‌اپ: خروجی «node scripts/build.mjs» (پوشهٔ dist) روی Telegram Serverless میزبانی می‌شود
+  "static": {
+    "source": "dist",
+    "spa": false
+  }
+}

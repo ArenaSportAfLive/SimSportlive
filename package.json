@@ -1,11 +1,17 @@
 {
   "name": "live-hub",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "update": "node scripts/fetch-data.mjs && node scripts/notify.mjs",
     "build": "node scripts/build.mjs",
-    "sample": "node scripts/dev/sample-data.mjs"
+    "deploy": "node scripts/build.mjs && tgcloud push --force && tgcloud migrate --safe",
+    "sample": "node scripts/dev/sample-data.mjs",
+    "dev": "node --no-warnings scripts/dev/server.mjs",
+    "test": "node --no-warnings scripts/dev/test-bot.mjs && node --no-warnings scripts/dev/test-endpoints.mjs"
+  },
+  "devDependencies": {
+    "@tgcloud/cli": "latest"
   }
 }

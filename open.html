@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F4B">
+  <title>باز کردن در VLC</title>
+  <style>
+    :root { --navy:#0B1F4B; --red:#E5243B; --mist:#EEF1F8; --line:#DCE2F0; --muted:#5B6B8C; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Vazirmatn, system-ui, Tahoma, sans-serif; background:var(--mist); color:var(--navy); line-height:1.7; }
+    main { max-width: 460px; margin: 0 auto; padding: 28px 18px; text-align: center; }
+    .logo { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 18px; background: var(--navy); display:grid; place-items:center; font-size: 30px; }
+    h1 { font-size: 20px; margin: 6px 0; }
+    #name { color: var(--muted); margin: 0 0 18px; font-weight: 600; }
+    .btn { display:block; width:100%; padding: 15px; border-radius: 14px; border: 0; background: var(--red); color:#fff; font: 800 17px inherit; text-decoration: none; margin-bottom: 10px; }
+    .btn.alt { background:#fff; color: var(--navy); border: 1.5px solid var(--line); font-weight:600; font-size:15px; }
+    .hint { font-size: 13px; color: var(--muted); }
+    code { display:block; direction:ltr; text-align:left; font-size: 11.5px; padding: 10px; background:#fff; border:1px solid var(--line); border-radius:10px; word-break: break-all; margin-top: 12px; }
+    #toast { color: #0a7a3b; font-weight: 600; min-height: 24px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="logo">▶️</div>
+  <h1>پخش زنده در VLC</h1>
+  <p id="name"></p>
+  <a id="go" class="btn" href="#">باز کردن در VLC</a>
+  <button id="copy" class="btn alt" type="button">کپی لینک پخش</button>
+  <a id="store" class="btn alt" href="#">دانلود VLC</a>
+  <p id="toast"></p>
+  <p class="hint">برنامهٔ VLC باید روی گوشی نصب باشد. اگر باز نشد: VLC را باز کنید ← <b>Network Stream</b> (جریان شبکه) ← لینک کپی‌شده را بچسبانید.</p>
+  <code id="url"></code>
+</main>
+<script>
+  var p = new URLSearchParams(location.search);
+  var u = p.get('u') || '';
+  var ok = /^https?:\/\//i.test(u);           // فقط http/https
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+  var STORE = android ? 'https://play.google.com/store/apps/details?id=org.videolan.vlc'
+            : ios ? 'https://apps.apple.com/app/vlc-for-mobile/id650377962' : 'https://www.videolan.org/vlc/';
+  document.getElementById('name').textContent = p.get('n') || '';
+  document.getElementById('url').textContent = ok ? u : '';
+  document.getElementById('store').href = STORE;
+  var link = '#';
+  if (ok) {
+    var m = u.match(/^(https?):\/\/(.*)$/i);
+    link = android
+      ? 'intent://' + m[2] + '#Intent;scheme=' + m[1].toLowerCase() + ';type=video/*;package=org.videolan.vlc;S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end'
+      : 'vlc://' + u;
+  } else {
+    document.getElementById('name').textContent = 'لینک پخش نامعتبر است.';
+  }
+  document.getElementById('go').href = link;
+  document.getElementById('copy').onclick = function () {
+    var done = function () { document.getElementById('toast').textContent = 'لینک کپی شد ✅'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function () { window.prompt('لینک را کپی کنید:', u); });
+    else window.prompt('لینک را کپی کنید:', u);
+  };
+  if (ok) setTimeout(function () { location.href = link; }, 500);   // تلاش خودکار؛ اگر نشد دکمهٔ بالا
+</script>
+</body>
+</html>

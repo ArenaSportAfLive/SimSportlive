@@ -179,3 +179,79 @@ h2 { margin: 0; font-size: 18px; font-weight: 800; }
 
 /* دکمه‌های نوار پلیر (روی زمینهٔ تیره) */
 .player-bar .btn-ghost { background: transparent; border-color: #4A5F95; color: var(--white); padding: 5px 11px; font-size: 12.5px; }
+
+/* ───────────── تب‌ها (۵ تا) ───────────── */
+.tabs a { min-width: 0; padding: 0 2px; text-align: center; line-height: 1.2; }
+.tabs a span { font-size: 10.5px; }
+.tabs svg { width: 22px; height: 22px; }
+
+/* ───────────── تصویر/آواتار ───────────── */
+.av { display: inline-grid; place-items: center; flex: none; background: var(--mist); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 70%; }
+.av img { width: 100%; height: 100%; object-fit: contain; }
+.av.round { border-radius: 50%; }
+.av.round img { object-fit: cover; }
+.av-sm { width: 30px; height: 30px; font-size: 16px; } .av-md { width: 44px; height: 44px; font-size: 22px; }
+.av-lg { width: 64px; height: 64px; font-size: 30px; } .av-xl { width: 92px; height: 92px; font-size: 40px; border-radius: 20px; }
+.av-xl.round { border-radius: 50%; }
+
+/* ───────────── ورزش افغانستان ───────────── */
+.seg { display: flex; gap: 4px; padding: 4px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg-b { flex: 1 0 auto; padding: 9px 12px; border-radius: 10px; font-weight: 600; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.seg-b.on { background: var(--navy); color: var(--white); }
+.fav-box { display: flex; gap: 8px; }
+.fav-chip { flex: 1; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); font-weight: 600; font-size: 13px; min-width: 0; }
+.fav-chip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.tcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card); text-align: center; }
+.tcard small { color: var(--muted); font-size: 12px; }
+.plist, .vote-list { display: flex; flex-direction: column; gap: 8px; }
+.prow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card); text-align: start; }
+.prow .pn { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.4; }
+.prow .pn small { color: var(--muted); font-size: 12px; }
+.pr { font-weight: 800; font-size: 13px; color: #B7791F; white-space: nowrap; }
+.prow.vote.on { border-color: var(--red); background: var(--red-soft); }
+.search { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--white); font: inherit; margin-bottom: 10px; }
+.more { width: 100%; margin-top: 8px; }
+.rank { display: flex; flex-direction: column; gap: 6px; }
+.rrow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; text-align: start; }
+.rrow b { flex: 1; font-size: 14px; }
+.rk { width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 12px; font-weight: 800; display: grid; place-items: center; flex: none; }
+.rrow:nth-child(1) .rk { background: var(--red); }
+.rv { font-weight: 800; font-size: 13px; color: var(--navy-2); }
+.notice.err { border-style: solid; border-color: var(--red); color: var(--red); }
+
+/* ───────────── ستاره و علاقه‌مندی ───────────── */
+.stars { display: inline-flex; gap: 2px; direction: ltr; }
+.star { padding: 0; font-size: 20px; color: #CBD3E6; line-height: 1; }
+.stars.big .star { font-size: 34px; }
+.star.on { color: #F5B301; }
+.star:disabled { cursor: default; }
+.rate { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; background: var(--mist); border-radius: var(--r-card); }
+.favrow { display: flex; align-items: center; gap: 10px; }
+.btn-fav { padding: 9px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--white); font-weight: 700; font-size: 13.5px; }
+.btn-fav.on { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+/* ───────────── پنجرهٔ جزئیات ───────────── */
+.sheet-wrap { position: fixed; inset: 0; z-index: 60; background: rgba(6, 18, 43, .55); opacity: 0; transition: opacity .2s; display: flex; align-items: flex-end; }
+.sheet-wrap.on { opacity: 1; }
+.sheet { width: 100%; max-width: 640px; margin: 0 auto; max-height: 92vh; display: flex; flex-direction: column; background: var(--mist); border-radius: 22px 22px 0 0; transform: translateY(30px); transition: transform .25s; }
+.sheet-wrap.on .sheet { transform: none; }
+.sheet-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--navy); color: var(--white); border-radius: 22px 22px 0 0; }
+.sheet-bar .x { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .14); color: var(--white); }
+.sheet-body { overflow-y: auto; padding: 14px 14px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; -webkit-overflow-scrolling: touch; }
+.sheet-body .match { margin: 0; }
+.noscroll { overflow: hidden; }
+.hd { display: flex; align-items: center; gap: 14px; }
+.hd h3 { margin: 0; font-size: 20px; }
+.info { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card); }
+.info dt { color: var(--muted); font-size: 13px; } .info dd { margin: 0; font-weight: 600; font-size: 14px; }
+.lnk { color: var(--red); font-weight: 700; }
+.bio { margin: 0; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card); line-height: 1.9; font-size: 14px; white-space: pre-wrap; }
+.social { display: flex; flex-wrap: wrap; gap: 8px; }
+.soc { padding: 7px 14px; border-radius: 99px; background: var(--navy); color: var(--white); font-size: 13px; font-weight: 600; }
+
+/* ───────────── رزمی ───────────── */
+.ev-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ev-title { display: flex; flex-direction: column; min-width: 0; }
+.ev-title small { color: var(--muted); font-size: 12.5px; }

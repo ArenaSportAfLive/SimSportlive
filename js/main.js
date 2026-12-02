@@ -4,6 +4,8 @@ import { agoLabel } from '../shared/time.js';
 import { getState, startAutoRefresh, subscribe } from './data.js';
 import { initTelegram, startParam, tap } from './lib/tg.js';
 import { HomePage } from './pages/home.js';
+import { AfghanPage } from './pages/afghan.js';
+import { CombatPage } from './pages/combat.js';
 import { NewsPage } from './pages/news.js';
 import { WeekPage } from './pages/week.js';
 
@@ -11,7 +13,7 @@ initTelegram();
 document.title = SETTINGS.appName;
 document.getElementById('brand-name').textContent = SETTINGS.appName;
 
-const pages = { home: HomePage(), news: NewsPage(), week: WeekPage() };
+const pages = { home: HomePage(), news: NewsPage(), week: WeekPage(), combat: CombatPage(), afghan: AfghanPage() };
 const view = document.getElementById('view');
 const wrappers = {};
 for (const [name, p] of Object.entries(pages)) {
@@ -37,7 +39,7 @@ window.addEventListener('hashchange', route);
 
 // لینک‌های عمیق از کانال (?startapp=...):  home | news | week | live | w_<id شبکه>  (مثلاً w_varzesh)
 const sp = startParam();
-if (sp === 'news' || sp === 'week') location.hash = `#/${sp}`;
+if (['news', 'week', 'combat', 'afghan'].includes(sp)) location.hash = `#/${sp}`;
 route();
 if (sp === 'live') setTimeout(() => pages.home.open(), 300);
 if (sp.startsWith('w_')) setTimeout(() => pages.home.watch(sp.slice(2)), 400);

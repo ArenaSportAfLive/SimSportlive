@@ -16,7 +16,8 @@ export const SETTINGS = {
   refreshSeconds: 120,           // هر چند ثانیه مینی‌اپ داده را دوباره بخواند
 
   // آدرس سایت GitHub Pages شما (برای خواندن داده‌ی قبلی هنگام خطا) — بعد از اولین دیپلوی پر کنید
-  pagesUrl: '',                  // مثلاً 'https://USERNAME.github.io/live-hub/'
+  // آدرس GitHub Pages (داده‌های بازی/اخبار از آنجا خوانده می‌شود، چون خود مینی‌اپ روی Telegram Serverless است)
+  pagesUrl: 'https://projectsme719.github.io/SimSportlive/',
 
   telegram: {
     botUsername: 'Live_stream_AF_Bot',
@@ -27,6 +28,9 @@ export const SETTINGS = {
     // اگر خالی باشد از «Main Mini App» ربات استفاده می‌شود.
     miniAppShortName: '',
   },
+
+  // جدول پخش پرشیانا اسپورت (برنامهٔ فوتبال ۶ لیگ + بخش رزمی). ساعت‌های سایت به این منطقهٔ زمانی فرض می‌شود.
+  persiana: { url: 'https://persianasports.com/matches', siteTimeZone: 'Asia/Tehran', refreshMinutes: 15 },
 
   // پروکسی Cloudflare برای شبکه‌هایی که proxy:true دارند (مسیر /app با بررسی Origin)
   proxy: { base: 'https://super-wood-b37c.peyda-help.workers.dev/app' },

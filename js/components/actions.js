@@ -1,12 +1,13 @@
-// دکمه‌های پخش زنده کنار یک بازی (فقط وقتی بازی در حال پخش است نشان داده می‌شود)
+// دکمه‌های پخش زنده کنار یک رویداد (فقط وقتی در حال پخش است نشان داده می‌شود)
 import { CHANNELS, MATCH_CHANNELS } from '../../config/channels.js';
 import { h } from '../lib/dom.js';
 
-export const matchChannels = () =>
-  MATCH_CHANNELS.map((id) => CHANNELS.find((c) => c.id === id)).filter((c) => c && c.enabled !== false);
+// فهرست id → شبکه‌های فعال (بدون تکرار)
+export const channelsFor = (ids) =>
+  [...new Set(ids)].map((id) => CHANNELS.find((c) => c.id === id)).filter((c) => c && c.enabled !== false);
+export const matchChannels = (extra = []) => channelsFor([...extra, ...MATCH_CHANNELS]);
 
-export function liveActions({ onPlay, onVlc }) {
-  const chans = matchChannels();
+export function liveActions({ chans = matchChannels(), onPlay, onVlc }) {
   return h('div', { class: 'live-actions' },
     h('div', { class: 'row' }, chans.map((c) => h('button', { class: 'btn-ch', onclick: () => onPlay(c) }, `📺 ${c.name}`))),
     h('div', { class: 'vlc-row' },

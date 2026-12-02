@@ -18,14 +18,16 @@ export function vlcLink(url) {
   return `vlc://${url}`; // iOS و بقیه
 }
 
-// لینک را کپی می‌کند (برای حالت‌هایی که تلگرام باز کردن مستقیم را نمی‌دهد) و VLC را باز می‌کند.
+// داخل تلگرام باز کردن مستقیم vlc:// ممکن نیست؛ پس صفحهٔ واسط open.html را در مرورگر باز می‌کنیم
+// (آنجا دکمهٔ «باز کردن در VLC» با لینک مخصوص اندروید/آیفون هست). لینک همزمان کپی هم می‌شود.
 export async function openInVlc(ch) {
   const url = vlcSource(ch, SETTINGS.proxy.base);
   const copied = await copyText(url);
-  toast(copied
-    ? 'لینک کپی شد. اگر VLC باز نشد: VLC را باز کنید ← Network Stream ← لینک را بچسبانید.'
-    : 'اگر VLC باز نشد، آن را دستی باز کنید و لینک پخش را در Network Stream بدهید.');
-  try { window.location.href = vlcLink(url); } catch { /* ignore */ }
+  const bridge = new URL('open.html', location.href);
+  bridge.searchParams.set('u', url);
+  bridge.searchParams.set('n', ch.name || '');
+  toast(copied ? 'لینک کپی شد؛ صفحهٔ باز کردن در VLC در حال باز شدن است…' : 'صفحهٔ باز کردن در VLC در حال باز شدن است…', 3500);
+  openLink(bridge.href);
 }
 
 export const openStore = () => openLink(/iPhone|iPad|iPod/i.test(navigator.userAgent) ? VLC_STORE.ios : VLC_STORE.android);

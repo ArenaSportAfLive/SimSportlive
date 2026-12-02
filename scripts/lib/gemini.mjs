@@ -43,3 +43,28 @@ export async function translate(titles) {
   }
   throw last || new Error('Gemini: no result');
 }
+
+// ───── استخراج ساختارمند (JSON) از یک متن، با همان مدل‌ها و همان تعویض خودکار ─────
+async function callJson(model, prompt, schema, thinkingLevel) {
+  const generationConfig = { temperature: 0, responseMimeType: 'application/json', responseSchema: schema, maxOutputTokens: 8000 };
+  if (thinkingLevel) generationConfig.thinkingConfig = { thinkingLevel };
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig }),
+  });
+  if (!r.ok) { const e = new Error(`Gemini ${model}: HTTP ${r.status} ${(await r.text()).slice(0, 160)}`); e.status = r.status; throw e; }
+  const j = await r.json();
+  const text = (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || '').join('');
+  return JSON.parse(text);
+}
+
+export async function extractJson(prompt, schema) {
+  let last;
+  for (const [i, model] of SETTINGS.news.models.entries()) {
+    for (const level of [i === 0 ? 'minimal' : 'low', null]) {
+      try { return await callJson(model, prompt, schema, level); } catch (e) { last = e; if (e.status !== 400) break; }
+    }
+  }
+  throw last || new Error('Gemini: no result');
+}
