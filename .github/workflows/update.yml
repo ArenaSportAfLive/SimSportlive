@@ -37,6 +37,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
+      - name: Read Persiana TV schedule (combat + football channels)
+        run: node scripts/persiana.mjs
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
       - name: Send Telegram alerts
         run: node scripts/notify.mjs
         env:
