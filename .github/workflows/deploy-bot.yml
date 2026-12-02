@@ -1,0 +1,34 @@
+name: Deploy bot and Mini App to Telegram Serverless
+
+# با هر تغییر در کد ربات یا ظاهر مینی‌اپ، همه‌چیز با یک دستور در پنل BotFather (Telegram Serverless) جایگزین می‌شود.
+on:
+  push:
+    branches: [main]
+    paths: ['tgcloud/**', 'tgcloud.jsonc', 'index.html', 'open.html', 'css/**', 'js/**', 'config/**', 'shared/**', 'package.json']
+  workflow_dispatch:
+
+concurrency:
+  group: tgcloud-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Build Mini App (dist)
+        run: node scripts/build.mjs
+      - name: Deploy bot code + Mini App files
+        run: npx tgcloud push --force
+      - name: Apply database changes (safe only)
+        run: npx tgcloud migrate --safe
+      - name: Show Mini App address
+        run: |
+          echo "آدرس مینی‌اپ (در BotFather ← Configure Mini App بگذارید):"
+          echo "https://${TGCLOUD_TOKEN%%:*}.tgcloud.ai/"
