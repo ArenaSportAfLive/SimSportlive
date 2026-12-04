@@ -121,3 +121,5 @@ export const sessions = table('sessions', {
   state: text('state'),
   updated: integer('updated_at').default(now),
 });
+
+
