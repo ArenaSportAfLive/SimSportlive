@@ -32,6 +32,8 @@ const fail = (msg) => { console.error('❌ ' + msg); process.exitCode = 1; };
 // ───────── gate ─────────
 async function gate() {
   const pr = EVENT.pull_request;
+  // PRهای زیرساختی (قوانین، CI، مستندات) بدون کار: فقط از حساب Atlas/Claude با «Task: none»
+  if (/Task:\s*none/i.test(pr.body || '') && pr.user.login.toLowerCase() === OWNER_ACCOUNT) return console.log('✅ PR بدون کار (زیرساخت) از طرف Atlas/Claude');
   const task = ((pr.body || '').match(/Task:\s*#(\d+)/i) || [])[1];
   if (!task) return fail('در توضیح PR باید یک خط باشد:  Task: #شماره‌ی-کار  (مثلاً Task: #12)');
   const issue = await gh(`/repos/${REPO}/issues/${task}`);
