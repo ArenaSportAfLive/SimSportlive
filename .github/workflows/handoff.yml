@@ -1,0 +1,33 @@
+name: Handoff rule
+
+# قانون زنجیرهٔ تحویل: docs/HANDOFF-RULES.md
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  issues:
+    types: [edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  gate:
+    # نام این job («gate») همان چیزی است که در Branch protection به‌عنوان Required check انتخاب می‌شود
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/team/handoff.mjs gate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  tick:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/team/handoff.mjs tick
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
