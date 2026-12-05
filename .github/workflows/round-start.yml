@@ -1,0 +1,23 @@
+name: Start a round
+
+# issueهای یک دور را از docs/rounds/round-N.json می‌سازد (کار اول فعال، بقیه منتظر نوبت).
+on:
+  workflow_dispatch:
+    inputs:
+      round:
+        description: 'شمارهٔ دور'
+        required: true
+        default: '1'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/team/create-round.mjs "${{ inputs.round }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
