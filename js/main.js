@@ -1,4 +1,5 @@
-// نقطهٔ شروع مینی‌اپ: مسیریابی ۳ صفحه + بارگذاری داده.
+// نقطهٔ شروع مینی‌اپ: مسیریابی ۴ صفحه (خانه، ورزش افغانستان، رزمی، اخبار و حواشی) + بارگذاری داده.
+// «هفته» تب جدا نیست؛ منوی آن داخل خانه می‌آید (کار R1-T2).
 import { SETTINGS } from '../config/settings.js';
 import { agoLabel } from '../shared/time.js';
 import { getState, startAutoRefresh, subscribe } from './data.js';
@@ -7,13 +8,12 @@ import { HomePage } from './pages/home.js';
 import { AfghanPage } from './pages/afghan.js';
 import { CombatPage } from './pages/combat.js';
 import { NewsPage } from './pages/news.js';
-import { WeekPage } from './pages/week.js';
 
 initTelegram();
 document.title = SETTINGS.appName;
 document.getElementById('brand-name').textContent = SETTINGS.appName;
 
-const pages = { home: HomePage(), news: NewsPage(), week: WeekPage(), combat: CombatPage(), afghan: AfghanPage() };
+const pages = { home: HomePage(), afghan: AfghanPage(), combat: CombatPage(), news: NewsPage() };
 const view = document.getElementById('view');
 const wrappers = {};
 for (const [name, p] of Object.entries(pages)) {
@@ -37,11 +37,12 @@ function route() {
 document.querySelector('.tabs').addEventListener('click', tap);
 window.addEventListener('hashchange', route);
 
-// لینک‌های عمیق از کانال (?startapp=...):  home | news | week | live | w_<id شبکه>  (مثلاً w_varzesh)
+// لینک‌های عمیق از کانال (?startapp=...):  home | news | combat | afghan | w_<id شبکه> (مثلاً w_varzesh)
+// لینک‌های قدیمی week | today | live به خانه می‌روند.
 const sp = startParam();
-if (['news', 'week', 'combat', 'afghan'].includes(sp)) location.hash = `#/${sp}`;
+if (['news', 'combat', 'afghan'].includes(sp)) location.hash = `#/${sp}`;
 route();
-if (sp === 'live') setTimeout(() => pages.home.open(), 300);
+if (['week', 'today', 'live'].includes(sp)) setTimeout(() => pages.home.open(), 300);
 if (sp.startsWith('w_')) setTimeout(() => pages.home.watch(sp.slice(2)), 400);
 
 const updated = document.getElementById('updated');
