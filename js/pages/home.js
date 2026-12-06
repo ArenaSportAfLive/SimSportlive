@@ -1,5 +1,7 @@
-// صفحهٔ ۱: خانه — اسلایدشوی بازی‌های امروز، دکمهٔ تماشای زنده (پلیر + شبکه‌ها)، و لیست بازی‌های امروز
-// کنار هر بازیِ «در حال پخش» دکمه‌های پخش/VLC می‌آید؛ بعد از پایان بازی، پیام «پایان یافت» و نتیجه.
+// صفحهٔ ۱: خانه — اسلایدشوی بازی‌های امروز + لیست بازی‌های امروز.
+// دکمهٔ «تماشای زنده شبکه‌ها» حذف شد: فقط کنار بازیِ «در حال پخش»، دکمهٔ همان شبکه‌های تعیین‌شده می‌آید
+// و پلیر با زدن آن دکمه زیر اسلایدشو باز می‌شود. بعد از پایان بازی، پیام «پایان یافت» و نتیجه.
+// منوی «برنامهٔ هفته» در ظرف #week-menu (زیر لیست) می‌آید — کار R1-T2 (Sana).
 import { CHANNELS } from '../../config/channels.js';
 import { isOnAir, kickoffMs } from '../../shared/format.js';
 import { dayLabel, ymd } from '../../shared/time.js';
@@ -20,44 +22,30 @@ export function HomePage() {
   const hero = h('section', { class: 'hero' },
     h('div', { class: 'hero-head' }, heading, h('span', { class: 'sub' }, dayLabel(ymd(Date.now())))), slider.el);
 
-  // ── پلیر و فهرست شبکه‌ها ──
+  // ── پلیر: فقط وقتی کاربر دکمهٔ شبکهٔ یک بازی را بزند ──
   const player = createPlayer();
-  const buttons = new Map();
-  const list = CHANNELS.filter((c) => c.enabled !== false);
-  const groups = [...new Set(list.map((c) => c.group || 'شبکه‌ها'))];
-  const grid = h('div', {}, groups.map((g) => h('div', {},
-    h('div', { class: 'group-title' }, g),
-    h('div', { class: 'ch-grid' }, list.filter((c) => (c.group || 'شبکه‌ها') === g).map((c) => {
-      const b = h('button', { class: 'ch', onclick: () => watch(c) }, h('span', { class: 'ch-ic' }, c.icon || '📺'), h('span', {}, c.name));
-      buttons.set(c.id, b);
-      return b;
-    })))));
-  const panel = h('section', { class: 'channels hidden' }, h('p', { class: 'hint' }, 'یکی از شبکه‌ها را انتخاب کنید'), player.el, grid);
-  const toggle = h('button', { class: 'btn-primary', onclick: () => (panel.classList.contains('hidden') ? open() : close()) }, '📺 تماشای زنده شبکه‌ها');
+  const playerBox = h('section', { class: 'channels hidden', id: 'player-box' },
+    player.el,
+    h('button', { class: 'btn-ghost more', onclick: () => closePlayer() }, '✕ بستن پخش'));
 
   // ── لیست بازی‌های امروز ──
   const rows = h('div', { class: 'today-list' });
-  const el = h('div', { class: 'stack' }, hero, toggle, panel, h('h2', {}, 'لیست بازی‌های امروز'), rows);
+  // ظرف منوی هفته (R1-T2 / Sana): وقتی محتوا اضافه شد، کلاس hidden را بردارید
+  const weekMenu = h('section', { id: 'week-menu', class: 'hidden', 'data-task': 'R1-T2' });
+  const el = h('div', { class: 'stack' }, hero, playerBox, h('h2', {}, 'لیست بازی‌های امروز'), rows, weekMenu);
 
-  function open() {
-    tap();
-    panel.classList.remove('hidden');
-    toggle.textContent = 'بستن پخش زنده';
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function close() {
-    panel.classList.add('hidden');
-    toggle.textContent = '📺 تماشای زنده شبکه‌ها';
-    player.close();
-    buttons.forEach((b) => b.classList.remove('on'));
-  }
   function watch(ch) {
     tap();
-    if (panel.classList.contains('hidden')) { panel.classList.remove('hidden'); toggle.textContent = 'بستن پخش زنده'; }
-    buttons.forEach((b, id) => b.classList.toggle('on', id === ch.id));
+    playerBox.classList.remove('hidden');
     player.play(ch);
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    playerBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  function closePlayer() {
+    player.close();
+    playerBox.classList.add('hidden');
+  }
+  // لینک‌های قدیمی (live/week/today) و رویداد open-channels: فقط به لیست بازی‌ها می‌رود
+  const open = () => rows.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   function render() {
     if (!st) return;
@@ -85,6 +73,7 @@ export function HomePage() {
 
   return {
     el, onData(s) { st = s; render(); }, open,
+    // ?startapp=w_<id>: پخش مستقیم یک شبکه (از دکمه‌های پست کانال)
     watch: (id) => { const ch = CHANNELS.find((c) => c.id === id); if (ch) watch(ch); else open(); },
     onShow() { slider.start(); render(); }, onHide() { slider.stop(); player.stop(); },
   };
