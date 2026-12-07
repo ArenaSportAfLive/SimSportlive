@@ -123,15 +123,26 @@ h2 { margin: 0; font-size: 18px; font-weight: 800; }
 .match .mid.time { font-size: 15px; color: var(--navy-2); }
 .btn-watch { margin-top: 10px; width: 100%; padding: 8px; border-radius: 10px; background: var(--red-soft); color: var(--red); font-weight: 800; font-size: 13px; }
 
-/* ── هفته ── */
+/* ── منوی برنامهٔ هفته (داخل خانه) ── */
+.wk-toggle, .wk-day { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start; }
+.wk-toggle { justify-content: space-between; padding: 12px 14px; border-radius: var(--r-card); background: var(--white); border: 1px solid var(--line); font-weight: 800; font-size: 16px; }
+.wk-arrow { color: var(--muted); font-size: 13px; }
+.wk-body { margin-top: 10px; }
+.wk-body > * + * { margin-top: 10px; }
 .week-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card); padding: 6px; }
 .week-nav button { width: 40px; height: 40px; border-radius: 10px; font-size: 18px; font-weight: 800; background: var(--mist); }
 .week-nav button:disabled { opacity: .35; }
 .week-nav .t { text-align: center; line-height: 1.3; font-weight: 800; }
 .week-nav .t small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
-.day-head { display: flex; align-items: baseline; gap: 8px; margin: 18px 2px 8px; font-weight: 800; }
-.day-head small { color: var(--muted); font-weight: 400; }
-.day-head.today { color: var(--red); }
+.wk-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; }
+.wk-item + .wk-item { margin-top: 8px; }
+.wk-day { padding: 11px 12px; font-weight: 800; }
+.wk-day.on { background: var(--mist); }
+.wk-day.today { color: var(--red); }
+.wk-day-name { flex: 1; }
+.wk-day-name small { margin-inline-start: 8px; color: var(--muted); font-weight: 400; }
+.wk-count { font-size: 12px; font-weight: 600; color: var(--muted); }
+.wk-panel { padding: 10px; border-top: 1px solid var(--line); background: var(--mist); }
 .day-none { color: var(--muted); font-size: 13px; padding: 2px; }
 
 /* ── اخبار ── */

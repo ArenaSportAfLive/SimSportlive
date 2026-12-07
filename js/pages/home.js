@@ -1,12 +1,13 @@
 // صفحهٔ ۱: خانه — اسلایدشوی بازی‌های امروز + لیست بازی‌های امروز.
 // دکمهٔ «تماشای زنده شبکه‌ها» حذف شد: فقط کنار بازیِ «در حال پخش»، دکمهٔ همان شبکه‌های تعیین‌شده می‌آید
 // و پلیر با زدن آن دکمه زیر اسلایدشو باز می‌شود. بعد از پایان بازی، پیام «پایان یافت» و نتیجه.
-// منوی «برنامهٔ هفته» در ظرف #week-menu (زیر لیست) می‌آید — کار R1-T2 (Sana).
+// منوی «برنامهٔ هفته» در ظرف #week-menu (زیر لیست) می‌آید — کار R1-T2 (Sana)؛ کد آن در components/weekMenu.js است.
 import { CHANNELS } from '../../config/channels.js';
 import { isOnAir, kickoffMs } from '../../shared/format.js';
 import { dayLabel, ymd } from '../../shared/time.js';
 import { createSlider } from '../components/slider.js';
 import { createPlayer } from '../components/player.js';
+import { createWeekMenu } from '../components/weekMenu.js';
 import { matchCard, matchSlide } from '../components/matchCard.js';
 import { h } from '../lib/dom.js';
 import { tap } from '../lib/tg.js';
@@ -30,9 +31,10 @@ export function HomePage() {
 
   // ── لیست بازی‌های امروز ──
   const rows = h('div', { class: 'today-list' });
-  // ظرف منوی هفته (R1-T2 / Sana): وقتی محتوا اضافه شد، کلاس hidden را بردارید
-  const weekMenu = h('section', { id: 'week-menu', class: 'hidden', 'data-task': 'R1-T2' });
-  const el = h('div', { class: 'stack' }, hero, playerBox, h('h2', {}, 'لیست بازی‌های امروز'), rows, weekMenu);
+  // منوی برنامهٔ هفته (R1-T2 / Sana): عنوان بسته، با زدن باز می‌شود
+  const weekMenu = createWeekMenu();
+  const weekBox = h('section', { id: 'week-menu', 'data-task': 'R1-T2' }, weekMenu.el);
+  const el = h('div', { class: 'stack' }, hero, playerBox, h('h2', {}, 'لیست بازی‌های امروز'), rows, weekBox);
 
   function watch(ch) {
     tap();
@@ -49,6 +51,7 @@ export function HomePage() {
 
   function render() {
     if (!st) return;
+    weekMenu.update(st);
     const today = ymd(Date.now());
     const ms = st.matches.filter((m) => ymd(kickoffMs(m)) === today).sort(sortToday);
     let slides = ms, title = 'بازی‌های امروز';
