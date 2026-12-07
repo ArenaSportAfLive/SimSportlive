@@ -34,8 +34,12 @@ async function gate() {
   const pr = EVENT.pull_request;
   // PRهای زیرساختی (قوانین، CI، مستندات) بدون کار: فقط از حساب Atlas/Claude با «Task: none»
   if (/Task:\s*none/i.test(pr.body || '') && pr.user.login.toLowerCase() === OWNER_ACCOUNT) return console.log('✅ PR بدون کار (زیرساخت) از طرف Atlas/Claude');
-  const task = ((pr.body || '').match(/Task:\s*#(\d+)/i) || [])[1];
-  if (!task) return fail('در توضیح PR باید یک خط باشد:  Task: #شماره‌ی-کار  (مثلاً Task: #12)');
+  const branch = (pr.head && pr.head.ref) || '';
+  // شمارهٔ کار: از توضیح PR («Task: #12») یا از نام شاخه (مثلاً claude/t12-... یا nima/t12-...) — لازم نیست توضیح PR دستی ویرایش شود
+  const task = ((pr.body || '').match(/Task:\s*#(\d+)/i) || [])[1] || (branch.match(/^[\w.-]+\/t(\d+)-/i) || [])[1];
+  // PRهای زیرساختی با شاخهٔ chore/... از حساب Atlas/Claude نیازی به کار ندارند
+  if (!task && /^chore\//.test(branch) && pr.user.login.toLowerCase() === OWNER_ACCOUNT) return console.log('✅ PR زیرساختی (chore/…) از طرف Atlas/Claude');
+  if (!task) return fail('شمارهٔ کار پیدا نشد. یا در توضیح PR بنویسید «Task: #12» یا شاخه را به شکل  اسم/t12-توضیح  نام‌گذاری کنید (مثلاً nima/t12-flag-header).');
   const issue = await gh(`/repos/${REPO}/issues/${task}`);
   const labels = issue.labels.map((l) => l.name);
   const author = pr.user.login.toLowerCase();
@@ -60,7 +64,13 @@ async function tick() {
   const issue = EVENT.issue;
   if (issue.state !== 'open' || !/Task-ID:/i.test(issue.body || '') || !TICK.test(issue.body || '')) return;
   const n = issue.number;
-  if (!handoffNote(issue.body)) {
+  let note = handoffNote(issue.body);
+  if (!note) {   // یادداشت تحویل را می‌شود به‌صورت کامنت هم نوشت (برای گوشی راحت‌تر است): کامنتی که با «یادداشت تحویل» شروع شود
+    const comments = await gh(`/repos/${REPO}/issues/${n}/comments?per_page=100`);
+    const c = comments.reverse().find((x) => /^\s*(###\s*)?یادداشت تحویل/.test(x.body || ''));
+    if (c) { const t = c.body.replace(/^\s*(###\s*)?یادداشت تحویل[^\n]*\n?/, '').trim(); if (t.length >= 15) note = t; }
+  }
+  if (!note) {
     await gh(`/repos/${REPO}/issues/${n}`, { method: 'PATCH', body: { body: issue.body.replace(/- \[x\] ✅/i, '- [ ] ✅') } });
     await comment(n, '⚠️ تیک برداشته شد: اول بخش «### یادداشت تحویل» را پر کنید (چه چیزی انجام شد، کجاست، چطور تست شود، نفر بعد چه بداند)، بعد دوباره تیک بزنید.');
     return console.log('handoff note missing — unticked');
