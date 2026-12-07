@@ -1,0 +1,108 @@
+/*
+ * @file    css/flag.css
+ * @task    R1-T1 (issue #4)
+ * هدر مینی‌اپ: پرچم سه‌رنگ افغانستان (عمودی: سیاه، سرخ، سبز)
+ * بدون نشان، بدون تصویر خارجی، فقط CSS.
+ * موج = دو لایهٔ سایه‌روشن که فقط با transform حرکت می‌کنند
+ * (سبک برای گوشی ضعیف). با prefers-reduced-motion ثابت می‌شود.
+ */
+
+:root {
+  --af-black: #0B0B0B;
+  --af-red: #D32011;
+  --af-green: #007A36;
+  --flag-h: 58px; /* ارتفاع محتوای هدر (بدون safe-area) */
+}
+
+/* ── ظرف هدر ── */
+.top {
+  overflow: hidden;
+  isolation: isolate;
+  min-height: calc(var(--flag-h) + env(safe-area-inset-top));
+  background: var(--af-black);
+  box-shadow: 0 3px 10px -4px rgba(0, 0, 0, .45);
+}
+
+/* ── سه نوار عمودی (چپ به راست: سیاه، سرخ، سبز) ── */
+.flag {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  direction: ltr; /* ترتیب رنگ‌ها در RTL برعکس نشود */
+  overflow: hidden;
+  pointer-events: none;
+}
+.flag i { flex: 1 1 0; display: block; }
+.flag i:nth-child(1) { background: var(--af-black); }
+.flag i:nth-child(2) { background: var(--af-red); }
+.flag i:nth-child(3) { background: var(--af-green); }
+
+/* ── اثر موج: دو لایهٔ سایه‌روشن متحرک ── */
+.flag::before,
+.flag::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* لایهٔ اصلی: چین‌های پارچه + سایهٔ ملایم بالا/پایین */
+.flag::before {
+  width: calc(100% + 120px);
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, .14), rgba(0, 0, 0, .22)),
+    repeating-linear-gradient(90deg,
+      rgba(0, 0, 0, .30) 0,
+      rgba(255, 255, 255, .20) 30px,
+      rgba(0, 0, 0, 0) 60px,
+      rgba(0, 0, 0, .18) 90px,
+      rgba(0, 0, 0, .30) 120px);
+  animation: flag-wave-a 3.6s linear infinite;
+}
+
+/* لایهٔ دوم: کندتر و برعکس، تا موج طبیعی‌تر شود */
+.flag::after {
+  width: calc(100% + 76px);
+  background: repeating-linear-gradient(90deg,
+    rgba(0, 0, 0, .12) 0,
+    rgba(255, 255, 255, .10) 38px,
+    rgba(0, 0, 0, .12) 76px);
+  animation: flag-wave-b 5.4s linear infinite;
+}
+
+/* دوره‌ها دقیقاً برابر عرض الگو هستند، پس حلقه بدون پرش است */
+@keyframes flag-wave-a {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-120px, 0, 0); }
+}
+@keyframes flag-wave-b {
+  from { transform: translate3d(-76px, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* ── خوانایی نام برنامه و «بروزرسانی» روی رنگ‌ها ── */
+.top .brand,
+.top .updated {
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, .42);
+  color: var(--white);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+}
+.top .updated { color: #E6ECFA; }
+.top .updated:empty { display: none; }
+.top .brand-mark { color: var(--white); }
+
+/* ── بدون انیمیشن: پرچم ثابت ── */
+@media (prefers-reduced-motion: reduce) {
+  .flag::before,
+  .flag::after {
+    animation: none;
+    will-change: auto;
+    transform: none;
+  }
+}
