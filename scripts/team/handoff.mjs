@@ -64,6 +64,16 @@ async function tick() {
   const issue = EVENT.issue;
   if (issue.state !== 'open' || !/Task-ID:/i.test(issue.body || '') || !TICK.test(issue.body || '')) return;
   const n = issue.number;
+  // کار قبلی باید تیک خورده باشد؛ وگرنه تیک این کار پذیرفته نمی‌شود (جلوگیری از جلو افتادن از نوبت)
+  const dep = depOf(issue.body);
+  if (dep) {
+    const d = await gh(`/repos/${REPO}/issues/${dep}`);
+    if (!TICK.test(d.body || '')) {
+      await gh(`/repos/${REPO}/issues/${n}`, { method: 'PATCH', body: { body: issue.body.replace(/- \[x\] ✅/i, '- [ ] ✅') } });
+      await comment(n, `⛔ تیک برداشته شد: کار قبلی (#${dep}: ${d.title}) هنوز تیک «✅ انجام شد» نخورده. تا آن تمام نشود، این کار تحویل داده نمی‌شود.`);
+      return console.log('dependency not done — unticked');
+    }
+  }
   let note = handoffNote(issue.body);
   if (!note) {   // یادداشت تحویل را می‌شود به‌صورت کامنت هم نوشت (برای گوشی راحت‌تر است): کامنتی که با «یادداشت تحویل» شروع شود
     const comments = await gh(`/repos/${REPO}/issues/${n}/comments?per_page=100`);
