@@ -43,6 +43,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
+      - name: Fetch combat upcoming events and match sports.m3u
+        run: node scripts/combat.mjs
+        continue-on-error: true
+
       - name: Send Telegram alerts
         run: node scripts/notify.mjs
         env:
