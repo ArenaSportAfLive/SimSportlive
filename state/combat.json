@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-13T22:35:00Z",
+  "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
+  "stats": {
+    "totalM3uEntries": 0,
+    "matchedCombatChannels": 0,
+    "upcomingCount": 3
+  },
+  "upcomingEvents": [
+    {
+      "id": "combat-fallback-mma-1",
+      "sport": "mma",
+      "title": "رویداد ویژه MMA (برنامه پیش رو)",
+      "bouts": [
+        "مبارز ۱ vs مبارز ۲"
+      ],
+      "startTime": "2026-12-15T22:35:00.000Z",
+      "venue": "اعلام رسمی",
+      "broadcasts": [
+        "UFC",
+        "MMA",
+        "ESPN",
+        "TNT Sports"
+      ],
+      "source": "fallback",
+      "streams": []
+    },
+    {
+      "id": "combat-fallback-boxing-1",
+      "sport": "boxing",
+      "title": "شب بوکس حرفه‌ای (مسابقات پیش رو)",
+      "bouts": [
+        "بوکسور الف vs بوکسور ب"
+      ],
+      "startTime": "2026-12-17T22:35:00.000Z",
+      "venue": "اعلام رسمی",
+      "broadcasts": [
+        "Boxing",
+        "DAZN",
+        "Sky Sports"
+      ],
+      "source": "fallback",
+      "streams": []
+    },
+    {
+      "id": "combat-fallback-kickboxing-1",
+      "sport": "kickboxing",
+      "title": "مسابقات کیک‌بوکسینگ و هنرهای رزمی ترکیبی",
+      "bouts": [
+        "قهرمان ۱ vs قهرمان ۲"
+      ],
+      "startTime": "2026-12-19T22:35:00.000Z",
+      "venue": "اعلام رسمی",
+      "broadcasts": [
+        "Fight",
+        "Combat",
+        "Kickboxing",
+        "Sports"
+      ],
+      "source": "fallback",
+      "streams": []
+    }
+  ],
+  "combatChannels": []
+}
