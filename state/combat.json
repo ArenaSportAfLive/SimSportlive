@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-13T22:35:00Z",
+  "updatedAt": "2026-12-13T23:01:22.673Z",
   "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
   "stats": {
-    "totalM3uEntries": 0,
-    "matchedCombatChannels": 0,
+    "totalM3uEntries": 506,
+    "matchedCombatChannels": 30,
     "upcomingCount": 3
   },
   "upcomingEvents": [
@@ -14,7 +14,7 @@
       "bouts": [
         "مبارز ۱ vs مبارز ۲"
       ],
-      "startTime": "2026-12-15T22:35:00.000Z",
+      "startTime": "2026-12-15T23:01:22.673Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "UFC",
@@ -23,7 +23,40 @@
         "TNT Sports"
       ],
       "source": "fallback",
-      "streams": []
+      "streams": [
+        {
+          "name": "Bellator MMA",
+          "tvgId": "BellatorMMA.us@SD",
+          "groupTitle": "Sports",
+          "logo": "https://i.imgur.com/VBKoLHk.png",
+          "url": "https://jmp2.uk/plu-5ebc8688f3697d00072f7cf8.m3u8",
+          "matchScore": 215
+        },
+        {
+          "name": "PFL MMA (720p)",
+          "tvgId": "PFLMMA.us@SD",
+          "groupTitle": "Sports",
+          "logo": "https://provider-static.plex.tv/epg/cms/production/96dd0531-b500-4bd4-93ca-763cbf46defe/1500x1000_PFL_SHIELD_DARK_BG_-_Allie_Dinsmore.png",
+          "url": "https://jmp2.uk/plu-64f6180130ab3300083d896b.m3u8",
+          "matchScore": 215
+        },
+        {
+          "name": "MMA TV (576p)",
+          "tvgId": "MMATV.us@SD",
+          "groupTitle": "Sports",
+          "logo": "https://i.imgur.com/Qxco1eW.png",
+          "url": "http://31.148.48.15/M1_Global/index.m3u8",
+          "matchScore": 150
+        },
+        {
+          "name": "MMA-TV.com (1080p)",
+          "tvgId": "MMATVcom.ru@SD",
+          "groupTitle": "Sports",
+          "logo": "https://i.imgur.com/QhdxNsB.png",
+          "url": "https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8",
+          "matchScore": 150
+        }
+      ]
     },
     {
       "id": "combat-fallback-boxing-1",
@@ -32,7 +65,7 @@
       "bouts": [
         "بوکسور الف vs بوکسور ب"
       ],
-      "startTime": "2026-12-17T22:35:00.000Z",
+      "startTime": "2026-12-17T23:01:22.673Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Boxing",
@@ -40,7 +73,40 @@
         "Sky Sports"
       ],
       "source": "fallback",
-      "streams": []
+      "streams": [
+        {
+          "name": "DAZN Combat (684p)",
+          "tvgId": "DAZNCombat.uk@SD",
+          "groupTitle": "Sports",
+          "logo": "https://i.postimg.cc/VsW3Jsrz/logo-DAZN-Combat.png",
+          "url": "https://jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8",
+          "matchScore": 195
+        },
+        {
+          "name": "Glory Kickboxing Poland (720p)",
+          "tvgId": "GloryKickboxing.us@Poland",
+          "groupTitle": "Sports",
+          "logo": "https://i.imgur.com/tS7Ub7i.png",
+          "url": "https://6f972d29.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0dsb3J5S2lja2JveGluZ19ITFM/playlist.m3u8",
+          "matchScore": 195
+        },
+        {
+          "name": "DAZN 1 Germany",
+          "tvgId": "DAZN1.uk@Germany",
+          "groupTitle": "Sports",
+          "logo": "https://i.imgur.com/2Z2EmZF.png",
+          "url": "http://45.142.104.86/stream/25/index.m3u8",
+          "matchScore": 150
+        },
+        {
+          "name": "DAZN 1 Portugal",
+          "tvgId": "DAZN1.uk@Portugal",
+          "groupTitle": "Sports",
+          "logo": "https://i.imgur.com/2Z2EmZF.png",
+          "url": "http://50.7.120.34:8080/DAZN1/index.m3u8",
+          "matchScore": 150
+        }
+      ]
     },
     {
       "id": "combat-fallback-kickboxing-1",
@@ -49,7 +115,7 @@
       "bouts": [
         "قهرمان ۱ vs قهرمان ۲"
       ],
-      "startTime": "2026-12-19T22:35:00.000Z",
+      "startTime": "2026-12-19T23:01:22.673Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Fight",
@@ -58,8 +124,282 @@
         "Sports"
       ],
       "source": "fallback",
-      "streams": []
+      "streams": [
+        {
+          "name": "Glory Kickboxing Poland (720p)",
+          "tvgId": "GloryKickboxing.us@Poland",
+          "groupTitle": "Sports",
+          "logo": "https://i.imgur.com/tS7Ub7i.png",
+          "url": "https://6f972d29.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0dsb3J5S2lja2JveGluZ19ITFM/playlist.m3u8",
+          "matchScore": 255
+        },
+        {
+          "name": "DAZN Combat (684p)",
+          "tvgId": "DAZNCombat.uk@SD",
+          "groupTitle": "Sports",
+          "logo": "https://i.postimg.cc/VsW3Jsrz/logo-DAZN-Combat.png",
+          "url": "https://jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8",
+          "matchScore": 235
+        },
+        {
+          "name": "Combate (720p)",
+          "tvgId": "Combate.br@SD",
+          "groupTitle": "Sports",
+          "logo": "https://i.imgur.com/ZPYK5jr.png",
+          "url": "http://143.14.134.107/167/index.m3u8",
+          "matchScore": 190
+        },
+        {
+          "name": "Fight Network (1080p)",
+          "tvgId": "FightNetwork.ca@SD",
+          "groupTitle": "Sports",
+          "logo": "https://i.imgur.com/vlKPZHR.png",
+          "url": "https://d12a2vxqkkh1bo.cloudfront.net/hls/main.m3u8",
+          "matchScore": 190
+        }
+      ]
     }
   ],
-  "combatChannels": []
+  "combatChannels": [
+    {
+      "name": "Glory Kickboxing Poland (720p)",
+      "tvgId": "GloryKickboxing.us@Poland",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/tS7Ub7i.png",
+      "url": "https://6f972d29.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0dsb3J5S2lja2JveGluZ19ITFM/playlist.m3u8",
+      "matchScore": 240
+    },
+    {
+      "name": "Bellator MMA",
+      "tvgId": "BellatorMMA.us@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/VBKoLHk.png",
+      "url": "https://jmp2.uk/plu-5ebc8688f3697d00072f7cf8.m3u8",
+      "matchScore": 215
+    },
+    {
+      "name": "PFL MMA (720p)",
+      "tvgId": "PFLMMA.us@SD",
+      "groupTitle": "Sports",
+      "logo": "https://provider-static.plex.tv/epg/cms/production/96dd0531-b500-4bd4-93ca-763cbf46defe/1500x1000_PFL_SHIELD_DARK_BG_-_Allie_Dinsmore.png",
+      "url": "https://jmp2.uk/plu-64f6180130ab3300083d896b.m3u8",
+      "matchScore": 215
+    },
+    {
+      "name": "DAZN Combat (684p)",
+      "tvgId": "DAZNCombat.uk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.postimg.cc/VsW3Jsrz/logo-DAZN-Combat.png",
+      "url": "https://jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8",
+      "matchScore": 195
+    },
+    {
+      "name": "Combate (720p)",
+      "tvgId": "Combate.br@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/ZPYK5jr.png",
+      "url": "http://143.14.134.107/167/index.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "Fight Network (1080p)",
+      "tvgId": "FightNetwork.ca@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/vlKPZHR.png",
+      "url": "https://d12a2vxqkkh1bo.cloudfront.net/hls/main.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "FightBox (720p)",
+      "tvgId": "FightBox.nl@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/mRsnztA.png",
+      "url": "https://webtvstream.bhtelecom.ba/fightbox.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "FightBox HD",
+      "tvgId": "FightBox.nl@HD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/mRsnztA.png",
+      "url": "https://nosignal1.antenaplay.ro/hls/fightbox-hd/index.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "FightBox Poland (576i)",
+      "tvgId": "FightBox.nl@Poland",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/mRsnztA.png",
+      "url": "http://92.114.85.87:8003/play/a00b/index.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "FightBox Rossiya",
+      "tvgId": "FightBox.nl@Rossiya",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/mRsnztA.png",
+      "url": "http://194.213.121.1:4321/udp/228.0.0.229:1234",
+      "matchScore": 150
+    },
+    {
+      "name": "MMA TV (576p)",
+      "tvgId": "MMATV.us@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/Qxco1eW.png",
+      "url": "http://31.148.48.15/M1_Global/index.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "MMA-TV.com (1080p)",
+      "tvgId": "MMATVcom.ru@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/QhdxNsB.png",
+      "url": "https://streams2.sofast.tv/vglive-sk-462904/playlist.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "Persiana Fight",
+      "tvgId": "PersianaFight.fr@HD",
+      "groupTitle": "Sports",
+      "logo": "",
+      "url": "https://fighthls.persiana.live/hls/stream.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "Polsat Sport Fight",
+      "tvgId": "PolsatSportFight.pl@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/8x1FV3o.png",
+      "url": "http://92.114.85.87:8016/play/a00b/index.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "Swerve Combat (1080p)",
+      "tvgId": "SwerveCombat.us@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/eFZh7aG.png",
+      "url": "https://linear-253.frequency.stream/mt/roku/253/hls/master/playlist.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "TVMatic Fight (720p)",
+      "tvgId": "TVMaticFight.br@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/l5PBcKN.png",
+      "url": "http://cdn.tvmatic.net/fight.m3u8",
+      "matchScore": 150
+    },
+    {
+      "name": "TVS Boxing (360p)",
+      "tvgId": "TVSBoxing.us@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/30ZoF75.png",
+      "url": "https://rpn.bozztv.com/gusa/gusa-tvsboxing/index.m3u8",
+      "matchScore": 130
+    },
+    {
+      "name": "DAZN 1 Germany",
+      "tvgId": "DAZN1.uk@Germany",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/2Z2EmZF.png",
+      "url": "http://45.142.104.86/stream/25/index.m3u8",
+      "matchScore": 65
+    },
+    {
+      "name": "DAZN 1 Portugal",
+      "tvgId": "DAZN1.uk@Portugal",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/2Z2EmZF.png",
+      "url": "http://50.7.120.34:8080/DAZN1/index.m3u8",
+      "matchScore": 65
+    },
+    {
+      "name": "DAZN 2 Germany",
+      "tvgId": "DAZN2.uk@Germany",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/OGj3qf5.png",
+      "url": "http://45.142.104.86/stream/15/index.m3u8",
+      "matchScore": 65
+    },
+    {
+      "name": "DAZN Darts x Pluto TV",
+      "tvgId": "DAZNDartsxPlutoTV.de@DACH",
+      "groupTitle": "Sports",
+      "logo": "https://images.pluto.tv/channels/64b67f0424ade50008a3be17/colorLogoPNG.png",
+      "url": "https://jmp2.uk/plu-64b67f0424ade50008a3be17.m3u8",
+      "matchScore": 65
+    },
+    {
+      "name": "DAZN F1 (1080p)",
+      "tvgId": "DAZNF1.uk@Spain",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/yFCr5XX.png",
+      "url": "http://45.134.141.161:2200/ARG/Formula_1_HD/index.m3u8",
+      "matchScore": 65
+    },
+    {
+      "name": "DAZN Heldinnen x Pluto TV",
+      "tvgId": "DAZNHeldinnenxPlutoTV.de@DACH",
+      "groupTitle": "Sports",
+      "logo": "https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png",
+      "url": "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8",
+      "matchScore": 65
+    },
+    {
+      "name": "FITE 24/7 (1080p)",
+      "tvgId": "FITE247.us@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/ESV6qgH.png",
+      "url": "https://d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8",
+      "matchScore": 65
+    },
+    {
+      "name": "CBS Sports Golazo Network (720p)",
+      "tvgId": "CBSSportsGolazoNetwork.us@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/eMjutHS.png",
+      "url": "https://dai.google.com/linear/hls/event/7f3Wv6f7QEKfQna22jHqLQ/master.m3u8",
+      "matchScore": 40
+    },
+    {
+      "name": "Golazo Network (720p)",
+      "tvgId": "GolazoNetwork.us@SD",
+      "groupTitle": "Sports",
+      "logo": "https://images.pluto.tv/channels/63a0e33a45264d000850ed7e/colorLogoPNG_1731835813404.png",
+      "url": "https://jmp2.uk/plu-63a0e33a45264d000850ed7e.m3u8",
+      "matchScore": 40
+    },
+    {
+      "name": "One 2 (1080p)",
+      "tvgId": "One2.il@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/JQLhYEs.png",
+      "url": "https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_2/live.livx/playlist.m3u8",
+      "matchScore": 40
+    },
+    {
+      "name": "One Golf (720p)",
+      "tvgId": "OneGolf.pk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/7JhaEW5.png",
+      "url": "http://162.250.201.58:6211/pk/ONEGOLF/index.m3u8",
+      "matchScore": 40
+    },
+    {
+      "name": "Arena Sport 1",
+      "tvgId": "ArenaSport1.sk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/2qf67zW.png",
+      "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport 1 Premium",
+      "tvgId": "ArenaSport1Premium.si@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/csv6YsL.png",
+      "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6",
+      "matchScore": 30
+    }
+  ]
 }
