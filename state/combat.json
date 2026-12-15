@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-14T21:57:12.025Z",
+  "updatedAt": "2026-12-15T15:59:04.959Z",
   "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
   "stats": {
-    "totalM3uEntries": 512,
+    "totalM3uEntries": 530,
     "matchedCombatChannels": 30,
     "upcomingCount": 3
   },
@@ -14,7 +14,7 @@
       "bouts": [
         "مبارز ۱ vs مبارز ۲"
       ],
-      "startTime": "2026-12-16T21:57:12.025Z",
+      "startTime": "2026-12-17T15:59:04.959Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "UFC",
@@ -65,7 +65,7 @@
       "bouts": [
         "بوکسور الف vs بوکسور ب"
       ],
-      "startTime": "2026-12-18T21:57:12.025Z",
+      "startTime": "2026-12-19T15:59:04.959Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Boxing",
@@ -115,7 +115,7 @@
       "bouts": [
         "قهرمان ۱ vs قهرمان ۲"
       ],
-      "startTime": "2026-12-20T21:57:12.025Z",
+      "startTime": "2026-12-21T15:59:04.959Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Fight",
@@ -354,6 +354,14 @@
       "matchScore": 65
     },
     {
+      "name": "Alkass One (1080p)",
+      "tvgId": "AlkassOne.qa@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/10mmlha.png",
+      "url": "http://edge01.cdn.omxx.net/live/ar/qa/alkass/alkass_1/index.m3u8",
+      "matchScore": 40
+    },
+    {
       "name": "CBS Sports Golazo Network (720p)",
       "tvgId": "CBSSportsGolazoNetwork.us@SD",
       "groupTitle": "Sports",
@@ -391,14 +399,6 @@
       "groupTitle": "Sports",
       "logo": "https://i.imgur.com/2qf67zW.png",
       "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
-      "matchScore": 30
-    },
-    {
-      "name": "Arena Sport 1 Premium",
-      "tvgId": "ArenaSport1Premium.si@SD",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/csv6YsL.png",
-      "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6",
       "matchScore": 30
     }
   ]
