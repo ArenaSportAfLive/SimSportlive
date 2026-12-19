@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-18T22:34:17.763Z",
+  "updatedAt": "2026-12-19T01:39:59.814Z",
   "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
   "stats": {
-    "totalM3uEntries": 547,
+    "totalM3uEntries": 538,
     "matchedCombatChannels": 30,
     "upcomingCount": 3
   },
@@ -14,7 +14,7 @@
       "bouts": [
         "مبارز ۱ vs مبارز ۲"
       ],
-      "startTime": "2026-12-20T22:34:17.763Z",
+      "startTime": "2026-12-21T01:39:59.814Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "UFC",
@@ -65,7 +65,7 @@
       "bouts": [
         "بوکسور الف vs بوکسور ب"
       ],
-      "startTime": "2026-12-22T22:34:17.763Z",
+      "startTime": "2026-12-23T01:39:59.814Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Boxing",
@@ -115,7 +115,7 @@
       "bouts": [
         "قهرمان ۱ vs قهرمان ۲"
       ],
-      "startTime": "2026-12-24T22:34:17.763Z",
+      "startTime": "2026-12-25T01:39:59.814Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Fight",
@@ -330,11 +330,11 @@
       "matchScore": 65
     },
     {
-      "name": "DAZN F1 (1080p)",
+      "name": "DAZN F1",
       "tvgId": "DAZNF1.uk@Spain",
       "groupTitle": "Sports",
       "logo": "https://i.imgur.com/yFCr5XX.png",
-      "url": "http://45.134.141.161:2200/ARG/Formula_1_HD/index.m3u8",
+      "url": "https://tvorb.net/ZTV/6918-live.m3u8",
       "matchScore": 65
     },
     {
