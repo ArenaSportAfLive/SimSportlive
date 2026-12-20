@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-19T23:27:00.091Z",
+  "updatedAt": "2026-12-20T02:15:22.120Z",
   "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
   "stats": {
-    "totalM3uEntries": 538,
+    "totalM3uEntries": 537,
     "matchedCombatChannels": 30,
     "upcomingCount": 3
   },
@@ -14,7 +14,7 @@
       "bouts": [
         "مبارز ۱ vs مبارز ۲"
       ],
-      "startTime": "2026-12-21T23:27:00.091Z",
+      "startTime": "2026-12-22T02:15:22.120Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "UFC",
@@ -65,7 +65,7 @@
       "bouts": [
         "بوکسور الف vs بوکسور ب"
       ],
-      "startTime": "2026-12-23T23:27:00.091Z",
+      "startTime": "2026-12-24T02:15:22.120Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Boxing",
@@ -91,19 +91,19 @@
           "matchScore": 195
         },
         {
-          "name": "DAZN 1 Germany",
-          "tvgId": "DAZN1.uk@Germany",
+          "name": "DAZN Darts x Pluto TV",
+          "tvgId": "DAZNDartsxPlutoTV.de@DACH",
           "groupTitle": "Sports",
-          "logo": "https://i.imgur.com/2Z2EmZF.png",
-          "url": "http://45.142.104.86/stream/25/index.m3u8",
+          "logo": "https://images.pluto.tv/channels/64b67f0424ade50008a3be17/colorLogoPNG.png",
+          "url": "https://jmp2.uk/plu-64b67f0424ade50008a3be17.m3u8",
           "matchScore": 150
         },
         {
-          "name": "DAZN 1 Portugal",
-          "tvgId": "DAZN1.uk@Portugal",
+          "name": "DAZN Heldinnen x Pluto TV",
+          "tvgId": "DAZNHeldinnenxPlutoTV.de@DACH",
           "groupTitle": "Sports",
-          "logo": "https://i.imgur.com/2Z2EmZF.png",
-          "url": "http://50.7.120.34:8080/DAZN1/index.m3u8",
+          "logo": "https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png",
+          "url": "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8",
           "matchScore": 150
         }
       ]
@@ -115,7 +115,7 @@
       "bouts": [
         "قهرمان ۱ vs قهرمان ۲"
       ],
-      "startTime": "2026-12-25T23:27:00.091Z",
+      "startTime": "2026-12-26T02:15:22.120Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Fight",
@@ -226,11 +226,11 @@
       "matchScore": 150
     },
     {
-      "name": "FightBox Poland (576i)",
+      "name": "FightBox Poland (576p)",
       "tvgId": "FightBox.nl@Poland",
       "groupTitle": "Sports",
       "logo": "https://i.imgur.com/mRsnztA.png",
-      "url": "http://92.114.85.87:8003/play/a00b/index.m3u8",
+      "url": "http://205.237.104.26:8080/stream/356/index.m3u8",
       "matchScore": 150
     },
     {
@@ -266,14 +266,6 @@
       "matchScore": 150
     },
     {
-      "name": "Polsat Sport Fight",
-      "tvgId": "PolsatSportFight.pl@SD",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/8x1FV3o.png",
-      "url": "http://92.114.85.87:8016/play/a00b/index.m3u8",
-      "matchScore": 150
-    },
-    {
       "name": "Swerve Combat (1080p)",
       "tvgId": "SwerveCombat.us@SD",
       "groupTitle": "Sports",
@@ -298,43 +290,11 @@
       "matchScore": 130
     },
     {
-      "name": "DAZN 1 Germany",
-      "tvgId": "DAZN1.uk@Germany",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/2Z2EmZF.png",
-      "url": "http://45.142.104.86/stream/25/index.m3u8",
-      "matchScore": 65
-    },
-    {
-      "name": "DAZN 1 Portugal",
-      "tvgId": "DAZN1.uk@Portugal",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/2Z2EmZF.png",
-      "url": "http://50.7.120.34:8080/DAZN1/index.m3u8",
-      "matchScore": 65
-    },
-    {
-      "name": "DAZN 2 Germany",
-      "tvgId": "DAZN2.uk@Germany",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/OGj3qf5.png",
-      "url": "http://45.142.104.86/stream/15/index.m3u8",
-      "matchScore": 65
-    },
-    {
       "name": "DAZN Darts x Pluto TV",
       "tvgId": "DAZNDartsxPlutoTV.de@DACH",
       "groupTitle": "Sports",
       "logo": "https://images.pluto.tv/channels/64b67f0424ade50008a3be17/colorLogoPNG.png",
       "url": "https://jmp2.uk/plu-64b67f0424ade50008a3be17.m3u8",
-      "matchScore": 65
-    },
-    {
-      "name": "DAZN F1",
-      "tvgId": "DAZNF1.uk@Spain",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/yFCr5XX.png",
-      "url": "https://tvorb.net/ZTV/6918-live.m3u8",
       "matchScore": 65
     },
     {
@@ -351,6 +311,14 @@
       "groupTitle": "Sports",
       "logo": "https://i.imgur.com/ESV6qgH.png",
       "url": "https://d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8",
+      "matchScore": 65
+    },
+    {
+      "name": "Zona DAZN (1080p)",
+      "tvgId": "ZonaDAZN.it@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/Jop3Vip.png",
+      "url": "http://edge02.cdn.omxx.net/live/it/it/dazn/dazn-1/index.m3u8",
       "matchScore": 65
     },
     {
@@ -399,6 +367,38 @@
       "groupTitle": "Sports",
       "logo": "https://i.imgur.com/2qf67zW.png",
       "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport 1 Premium",
+      "tvgId": "ArenaSport1Premium.si@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/csv6YsL.png",
+      "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport 2",
+      "tvgId": "ArenaSport2.sk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/Yq3Jf19.png",
+      "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport Premium M1",
+      "tvgId": "ArenaSportPremiumM1.mk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m1.png",
+      "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqQgIFxl-Ch6B37eGpkVDb28",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport Premium M2",
+      "tvgId": "ArenaSportPremiumM2.mk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m2.png",
+      "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqR25sVNOuyj97sUY8aJBFf4",
       "matchScore": 30
     }
   ]
