@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-22T23:21:07.252Z",
+  "updatedAt": "2026-12-23T03:28:03.734Z",
   "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
   "stats": {
-    "totalM3uEntries": 558,
+    "totalM3uEntries": 549,
     "matchedCombatChannels": 30,
     "upcomingCount": 3
   },
@@ -14,7 +14,7 @@
       "bouts": [
         "مبارز ۱ vs مبارز ۲"
       ],
-      "startTime": "2026-12-24T23:21:07.252Z",
+      "startTime": "2026-12-25T03:28:03.734Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "UFC",
@@ -65,7 +65,7 @@
       "bouts": [
         "بوکسور الف vs بوکسور ب"
       ],
-      "startTime": "2026-12-26T23:21:07.252Z",
+      "startTime": "2026-12-27T03:28:03.734Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Boxing",
@@ -115,7 +115,7 @@
       "bouts": [
         "قهرمان ۱ vs قهرمان ۲"
       ],
-      "startTime": "2026-12-28T23:21:07.252Z",
+      "startTime": "2026-12-29T03:28:03.734Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Fight",
@@ -350,7 +350,7 @@
       "tvgId": "AlkassOne.qa@SD",
       "groupTitle": "Sports",
       "logo": "https://i.imgur.com/10mmlha.png",
-      "url": "http://edge01.cdn.omxx.net/live/ar/qa/alkass/alkass_1/index.m3u8",
+      "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_1/index.m3u8",
       "matchScore": 40
     },
     {
