@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T03:28:15.921Z",
+  "updatedAt": "2026-12-28T12:17:48.136Z",
   "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
   "stats": {
     "totalM3uEntries": 451,
@@ -14,7 +14,7 @@
       "bouts": [
         "مبارز ۱ vs مبارز ۲"
       ],
-      "startTime": "2026-12-30T03:28:15.921Z",
+      "startTime": "2026-12-30T12:17:48.136Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "UFC",
@@ -65,7 +65,7 @@
       "bouts": [
         "بوکسور الف vs بوکسور ب"
       ],
-      "startTime": "2027-01-01T03:28:15.921Z",
+      "startTime": "2027-01-01T12:17:48.136Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Boxing",
@@ -115,7 +115,7 @@
       "bouts": [
         "قهرمان ۱ vs قهرمان ۲"
       ],
-      "startTime": "2027-01-03T03:28:15.921Z",
+      "startTime": "2027-01-03T12:17:48.136Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Fight",
@@ -142,11 +142,11 @@
           "matchScore": 235
         },
         {
-          "name": "Combate (720p)",
+          "name": "Combate (1080p)",
           "tvgId": "Combate.br@SD",
           "groupTitle": "Sports",
           "logo": "https://i.imgur.com/ZPYK5jr.png",
-          "url": "http://143.14.134.107/167/index.m3u8",
+          "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=960",
           "matchScore": 190
         },
         {
@@ -194,11 +194,11 @@
       "matchScore": 195
     },
     {
-      "name": "Combate (720p)",
+      "name": "Combate (1080p)",
       "tvgId": "Combate.br@SD",
       "groupTitle": "Sports",
       "logo": "https://i.imgur.com/ZPYK5jr.png",
-      "url": "http://143.14.134.107/167/index.m3u8",
+      "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=960",
       "matchScore": 150
     },
     {
