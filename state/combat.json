@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-27T23:46:23.483Z",
+  "updatedAt": "2026-12-28T03:28:15.921Z",
   "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
   "stats": {
-    "totalM3uEntries": 540,
+    "totalM3uEntries": 451,
     "matchedCombatChannels": 30,
     "upcomingCount": 3
   },
@@ -14,7 +14,7 @@
       "bouts": [
         "مبارز ۱ vs مبارز ۲"
       ],
-      "startTime": "2026-12-29T23:46:23.483Z",
+      "startTime": "2026-12-30T03:28:15.921Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "UFC",
@@ -65,7 +65,7 @@
       "bouts": [
         "بوکسور الف vs بوکسور ب"
       ],
-      "startTime": "2026-12-31T23:46:23.483Z",
+      "startTime": "2027-01-01T03:28:15.921Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Boxing",
@@ -91,19 +91,19 @@
           "matchScore": 195
         },
         {
-          "name": "DAZN 1 Spain (1080p)",
-          "tvgId": "DAZN1.uk@Spain",
+          "name": "DAZN Darts x Pluto TV",
+          "tvgId": "DAZNDartsxPlutoTV.de@DACH",
           "groupTitle": "Sports",
-          "logo": "https://i.imgur.com/2Z2EmZF.png",
-          "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_1_fhd/index.m3u8",
+          "logo": "https://images.pluto.tv/channels/64b67f0424ade50008a3be17/colorLogoPNG.png",
+          "url": "https://jmp2.uk/plu-64b67f0424ade50008a3be17.m3u8",
           "matchScore": 150
         },
         {
-          "name": "DAZN 3 Spain (1080p)",
-          "tvgId": "DAZN3.uk@Spain",
+          "name": "DAZN Heldinnen x Pluto TV",
+          "tvgId": "DAZNHeldinnenxPlutoTV.de@DACH",
           "groupTitle": "Sports",
-          "logo": "https://i.imgur.com/2rXsq2m.png",
-          "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_3/index.m3u8",
+          "logo": "https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png",
+          "url": "https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8",
           "matchScore": 150
         }
       ]
@@ -115,7 +115,7 @@
       "bouts": [
         "قهرمان ۱ vs قهرمان ۲"
       ],
-      "startTime": "2027-01-02T23:46:23.483Z",
+      "startTime": "2027-01-03T03:28:15.921Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Fight",
@@ -290,35 +290,11 @@
       "matchScore": 130
     },
     {
-      "name": "DAZN 1 Spain (1080p)",
-      "tvgId": "DAZN1.uk@Spain",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/2Z2EmZF.png",
-      "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_1_fhd/index.m3u8",
-      "matchScore": 65
-    },
-    {
-      "name": "DAZN 3 Spain (1080p)",
-      "tvgId": "DAZN3.uk@Spain",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/2rXsq2m.png",
-      "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_3/index.m3u8",
-      "matchScore": 65
-    },
-    {
       "name": "DAZN Darts x Pluto TV",
       "tvgId": "DAZNDartsxPlutoTV.de@DACH",
       "groupTitle": "Sports",
       "logo": "https://images.pluto.tv/channels/64b67f0424ade50008a3be17/colorLogoPNG.png",
       "url": "https://jmp2.uk/plu-64b67f0424ade50008a3be17.m3u8",
-      "matchScore": 65
-    },
-    {
-      "name": "DAZN F1 (1080p)",
-      "tvgId": "DAZNF1.uk@Spain",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/yFCr5XX.png",
-      "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_f1_fhd/index.m3u8",
       "matchScore": 65
     },
     {
@@ -338,43 +314,11 @@
       "matchScore": 65
     },
     {
-      "name": "Zona DAZN (1080p)",
-      "tvgId": "ZonaDAZN.it@SD",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/Jop3Vip.png",
-      "url": "http://edge02.cdn.omxx.net/live/it/it/dazn/dazn-1/index.m3u8",
-      "matchScore": 65
-    },
-    {
-      "name": "Alkass One (1080p)",
-      "tvgId": "AlkassOne.qa@SD",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/10mmlha.png",
-      "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_1/index.m3u8",
-      "matchScore": 40
-    },
-    {
       "name": "CBS Sports Golazo Network (720p)",
       "tvgId": "CBSSportsGolazoNetwork.us@SD",
       "groupTitle": "Sports",
       "logo": "https://i.imgur.com/eMjutHS.png",
       "url": "https://dai.google.com/linear/hls/event/7f3Wv6f7QEKfQna22jHqLQ/master.m3u8",
-      "matchScore": 40
-    },
-    {
-      "name": "Golazo Network (720p)",
-      "tvgId": "GolazoNetwork.us@SD",
-      "groupTitle": "Sports",
-      "logo": "https://images.pluto.tv/channels/63a0e33a45264d000850ed7e/colorLogoPNG_1731835813404.png",
-      "url": "https://jmp2.uk/plu-63a0e33a45264d000850ed7e.m3u8",
-      "matchScore": 40
-    },
-    {
-      "name": "NFL RedZone (1080p) [Not 24/7]",
-      "tvgId": "NFLRedZone.us@SD",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/5lPqQj5.png",
-      "url": "http://edge02.cdn.omxx.net/live/en/us/unit/nfl_redzone/index.m3u8",
       "matchScore": 40
     },
     {
@@ -399,6 +343,62 @@
       "groupTitle": "Sports",
       "logo": "https://i.imgur.com/2qf67zW.png",
       "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport 1 Premium",
+      "tvgId": "ArenaSport1Premium.si@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/csv6YsL.png",
+      "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vhWLdkJ_3C0RZgs4W19uhl8S3kU0l__4SxERjFMDgcT6",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport 2",
+      "tvgId": "ArenaSport2.sk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/Yq3Jf19.png",
+      "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport Premium M1",
+      "tvgId": "ArenaSportPremiumM1.mk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m1.png",
+      "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqQgIFxl-Ch6B37eGpkVDb28",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport Premium M2",
+      "tvgId": "ArenaSportPremiumM2.mk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m2.png",
+      "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqR25sVNOuyj97sUY8aJBFf4",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena Sport Premium M3",
+      "tvgId": "ArenaSportPremiumM3.mk@SD",
+      "groupTitle": "Sports",
+      "logo": "https://tvarenasport.mk/wp-content/themes/tvarenasport-mk/assets/channels/arena-m3.png",
+      "url": "http://telekomsrbije.com:2095/play/lhpjmkfVyhON1JAiZCx7vgvje3t-Jiqa5d94ZBmKAqSVr5S9_a_TNo_sg7gE1yvH",
+      "matchScore": 30
+    },
+    {
+      "name": "Arena4",
+      "tvgId": "Arena4.hu@SD",
+      "groupTitle": "Sports",
+      "logo": "https://static.wikia.nocookie.net/logopedia/images/8/8f/Arena4_2026.svg/revision/latest?cb=20260903130954",
+      "url": "http://88.212.7.14/live/arena4/index.m3u8",
+      "matchScore": 30
+    },
+    {
+      "name": "beIN Sports 2 France",
+      "tvgId": "beINSports2.qa@France",
+      "groupTitle": "Sports",
+      "logo": "https://i.imgur.com/vUJZSvs.png",
+      "url": "https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422",
       "matchScore": 30
     }
   ]
