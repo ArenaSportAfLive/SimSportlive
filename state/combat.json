@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T23:36:48.972Z",
+  "updatedAt": "2027-01-01T04:01:47.811Z",
   "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
   "stats": {
-    "totalM3uEntries": 464,
+    "totalM3uEntries": 462,
     "matchedCombatChannels": 30,
     "upcomingCount": 3
   },
@@ -14,7 +14,7 @@
       "bouts": [
         "مبارز ۱ vs مبارز ۲"
       ],
-      "startTime": "2027-01-02T23:36:48.972Z",
+      "startTime": "2027-01-03T04:01:47.811Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "UFC",
@@ -65,7 +65,7 @@
       "bouts": [
         "بوکسور الف vs بوکسور ب"
       ],
-      "startTime": "2027-01-04T23:36:48.972Z",
+      "startTime": "2027-01-05T04:01:47.811Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Boxing",
@@ -115,7 +115,7 @@
       "bouts": [
         "قهرمان ۱ vs قهرمان ۲"
       ],
-      "startTime": "2027-01-06T23:36:48.972Z",
+      "startTime": "2027-01-07T04:01:47.811Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Fight",
