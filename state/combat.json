@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T20:31:04.357Z",
+  "updatedAt": "2027-01-02T01:35:08.119Z",
   "m3uSource": "https://iptv-org.github.io/iptv/categories/sports.m3u?output=m3u8",
   "stats": {
-    "totalM3uEntries": 461,
+    "totalM3uEntries": 460,
     "matchedCombatChannels": 30,
     "upcomingCount": 3
   },
@@ -14,7 +14,7 @@
       "bouts": [
         "مبارز ۱ vs مبارز ۲"
       ],
-      "startTime": "2027-01-03T20:31:04.357Z",
+      "startTime": "2027-01-04T01:35:08.119Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "UFC",
@@ -65,7 +65,7 @@
       "bouts": [
         "بوکسور الف vs بوکسور ب"
       ],
-      "startTime": "2027-01-05T20:31:04.357Z",
+      "startTime": "2027-01-06T01:35:08.119Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Boxing",
@@ -115,7 +115,7 @@
       "bouts": [
         "قهرمان ۱ vs قهرمان ۲"
       ],
-      "startTime": "2027-01-07T20:31:04.357Z",
+      "startTime": "2027-01-08T01:35:08.119Z",
       "venue": "اعلام رسمی",
       "broadcasts": [
         "Fight",
@@ -274,14 +274,6 @@
       "matchScore": 150
     },
     {
-      "name": "TVMatic Fight (720p)",
-      "tvgId": "TVMaticFight.br@SD",
-      "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/l5PBcKN.png",
-      "url": "http://cdn.tvmatic.net/fight.m3u8",
-      "matchScore": 150
-    },
-    {
       "name": "TVS Boxing (360p)",
       "tvgId": "TVSBoxing.us@SD",
       "groupTitle": "Sports",
@@ -394,11 +386,19 @@
       "matchScore": 30
     },
     {
-      "name": "beIN Sports 2 France",
-      "tvgId": "beINSports2.qa@France",
+      "name": "beIN Sports (1080p)",
+      "tvgId": "beINSports.qa@MENA",
       "groupTitle": "Sports",
-      "logo": "https://i.imgur.com/vUJZSvs.png",
-      "url": "https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422",
+      "logo": "https://i.imgur.com/RLrMBlm.png",
+      "url": "http://tamymo.info/live/tamymobd13qq/passbd13qq/6515348.m3u8",
+      "matchScore": 30
+    },
+    {
+      "name": "beIN SPORTS XTRA (1080p)",
+      "tvgId": "beINSPORTSXTRA.us@SD",
+      "groupTitle": "Sports",
+      "logo": "https://i.ibb.co/HT49GPmB/XTRA-2.png",
+      "url": "https://bein-xtra-bein.amagi.tv/playlist.m3u8",
       "matchScore": 30
     }
   ]
